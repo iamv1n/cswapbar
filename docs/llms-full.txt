@@ -1,6 +1,6 @@
 # CSwapBar: full reference
 
-> A free, open-source macOS menu bar app for CSwap (claude-swap) that shows usage for every Claude Code account, switches accounts in one click, and warns before you hit the limit. Mac only (macOS 14 Sonoma or later, Apple Silicon). MIT licensed. Version 0.2.0.
+> A free, open-source macOS menu bar app for CSwap (claude-swap) that shows usage for every Claude Code account, switches accounts in one click, and warns before you hit the limit. Mac only (macOS 14 Sonoma or later, Apple Silicon). MIT licensed. Version 0.3.0.
 
 Website: https://iamv1n.github.io/cswapbar/
 Source: https://github.com/iamv1n/cswapbar
