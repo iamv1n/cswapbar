@@ -24,7 +24,15 @@ public enum ProcessRunnerError: Error, Equatable, Sendable {
 
 /// Runs an executable directly (never through a shell) and captures its output.
 public protocol ProcessRunning: Sendable {
-    func run(executable: URL, arguments: [String], timeout: Double) async throws -> ProcessResult
+    /// `input`, when given, is written to the process's standard input, which is
+    /// then closed. Without it standard input is the null device.
+    func run(executable: URL, arguments: [String], input: Data?, timeout: Double) async throws -> ProcessResult
+}
+
+extension ProcessRunning {
+    public func run(executable: URL, arguments: [String], timeout: Double) async throws -> ProcessResult {
+        try await run(executable: executable, arguments: arguments, input: nil, timeout: timeout)
+    }
 }
 
 public struct ProcessRunner: ProcessRunning {
@@ -35,11 +43,12 @@ public struct ProcessRunner: ProcessRunning {
         self.environment = environment
     }
 
-    public func run(executable: URL, arguments: [String], timeout: Double) async throws -> ProcessResult {
+    public func run(executable: URL, arguments: [String], input: Data?, timeout: Double) async throws -> ProcessResult {
         let execution = ProcessExecution(
             executable: executable,
             arguments: arguments,
-            environment: environment
+            environment: environment,
+            input: input
         )
         return try await withTaskCancellationHandler {
             try await execution.start(timeout: timeout)
@@ -60,11 +69,15 @@ private final class ProcessExecution: @unchecked Sendable {
     private var continuation: CheckedContinuation<ProcessResult, Error>?
     private var finished = false
     private var cancelled = false
+    private let input: Data?
+    private let stdinPipe: Pipe?
 
-    init(executable: URL, arguments: [String], environment: [String: String]) {
+    init(executable: URL, arguments: [String], environment: [String: String], input: Data? = nil) {
+        self.input = input
+        self.stdinPipe = input == nil ? nil : Pipe()
         process.executableURL = executable
         process.arguments = arguments
-        process.standardInput = FileHandle.nullDevice
+        process.standardInput = stdinPipe ?? FileHandle.nullDevice
         process.standardOutput = stdoutPipe
         process.standardError = stderrPipe
         if !environment.isEmpty {
@@ -108,6 +121,15 @@ private final class ProcessExecution: @unchecked Sendable {
             } catch {
                 finish(.failure(ProcessRunnerError.launchFailed(error.localizedDescription)))
                 return
+            }
+
+            if let input, let stdinPipe {
+                // Off the caller's thread: a full pipe blocks until the child reads.
+                DispatchQueue.global().async {
+                    let handle = stdinPipe.fileHandleForWriting
+                    try? handle.write(contentsOf: input)
+                    try? handle.close()
+                }
             }
 
             DispatchQueue.global().asyncAfter(deadline: .now() + timeout) { [self] in

@@ -42,6 +42,7 @@
 
 - **Every account at a glance.** 5-hour and 7-day usage, reset countdowns, plan, and organization for each account CSwap manages.
 - **One-click switching.** CSwapBar reports success only after CSwap confirms the switch.
+- **Manage accounts in Settings.** Sign in to another account while the current one stays active, sign in again when a login runs out, rename, leave an account out of auto-switch, remove it, or add one from a setup-token. CSwap does the work on your Mac; CSwapBar never keeps a login.
 - **Privacy Mode.** One toggle hides emails, names, organizations, and plans everywhere: cards, the menu-bar title, notifications, and screen-reader labels. Accounts become "Account 01", "Account 02", and so on. Toggle it from any app with a global shortcut (**⌃⌥⌘P** by default, and you can record your own).
 - **Notifications.** Alerts when usage crosses 80%, 95%, or 100% (with the reset time), when CSwap or the terminal switches accounts, when a switch fails, and when an account needs a new login. The wording follows your privacy settings.
 - **Usage Island.** Prefer the notch to the menu bar? CSwapBar can live in a small black bar at the top of the screen instead of the menu bar icon (one or the other). Hover to expand, click to open. Hugs the notch or floats below the menu bar.
@@ -148,11 +149,11 @@ These are built into the app, not WidgetKit, so they need no Xcode extension or 
 ## Requirements
 
 - macOS 14 Sonoma or later
-- [CSwap](https://github.com/realiti4/claude-swap) 1.1.0 or later, with your accounts added:
+- [CSwap](https://github.com/realiti4/claude-swap) 1.1.0 or later (1.6.0 or later to sign in to accounts from Settings → Accounts):
 
   ```bash
   uv tool install claude-swap
-  cswap add          # once per Claude account
+  cswap add          # once per Claude account, or use Settings → Accounts
   ```
 
 ## Install
@@ -201,7 +202,7 @@ Both global shortcuts can be changed or turned off (Settings → General → Key
 
 ## How it works
 
-CSwapBar holds no credentials and has no backend. Apart from the update check (an anonymous request to GitHub's public API, which you can turn off), it makes no network requests. It runs the `cswap` CLI directly, without a shell and with timeouts (`list --json`, `status --json`, `switch <n> --json`), and shows the results. After every switch it asks CSwap for the active account and reports success only once CSwap confirms it.
+CSwapBar holds no credentials and has no backend. Apart from the update check (an anonymous request to GitHub's public API, which you can turn off), it makes no network requests. It runs the `cswap` CLI directly, without a shell and with timeouts (`list --json`, `status --json`, `switch <n> --json`), and shows the results. Settings → Accounts runs `cswap login`, `add`, `add-token`, `alias`, `enable`/`disable` and `remove` the same way, then lists the accounts again to confirm the change. Signing in uses claude.ai in a browser window you pick; a pasted token goes to CSwap on standard input, never on the command line. After every switch it asks CSwap for the active account and reports success only once CSwap confirms it.
 
 CSwap also ships its own menu bar (`cswap menubar`). CSwapBar is an alternative front end focused on a native interface, Privacy Mode, and customization. If you run both, both will poll usage.
 

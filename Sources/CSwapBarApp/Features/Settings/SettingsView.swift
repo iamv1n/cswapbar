@@ -3,13 +3,14 @@ import CSwapBarCore
 import SwiftUI
 
 enum SettingsPane: String, CaseIterable, Identifiable {
-    case general, notifications, switching, history, appearance, layout, widgets, privacy, about
+    case general, accounts, notifications, switching, history, appearance, layout, widgets, privacy, about
 
     var id: Self { self }
 
     var title: String {
         switch self {
         case .general: "General"
+        case .accounts: "Accounts"
         case .notifications: "Notifications"
         case .switching: "Switching"
         case .history: "History"
@@ -25,6 +26,7 @@ enum SettingsPane: String, CaseIterable, Identifiable {
     var symbol: String {
         switch self {
         case .general: "slider.horizontal.3"
+        case .accounts: "person.2"
         case .notifications: "bell"
         case .switching: "arrow.triangle.2.circlepath"
         case .history: "chart.xyaxis.line"
@@ -176,6 +178,7 @@ private struct SettingsShell: View {
     private var page: some View {
         switch pane {
         case .general: GeneralPage(model: model)
+        case .accounts: AccountsPage(model: model)
         case .notifications: NotificationsPage(model: model)
         case .switching: SwitchingPage(model: model)
         case .history: HistoryPage(model: model)

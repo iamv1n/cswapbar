@@ -49,8 +49,12 @@ sed -i '' -E "s/\"softwareVersion\": \"[^\"]+\"/\"softwareVersion\": \"$NEW\"/; 
 sed -i '' -E "s/Current version: [0-9A-Za-z.-]+\./Current version: $NEW./" docs/llms.txt
 sed -i '' -E "s/MIT licensed\. Version [0-9A-Za-z.-]+\./MIT licensed. Version $NEW./" docs/llms-full.txt
 sed -i '' -E "s#<lastmod>[0-9-]+</lastmod>#<lastmod>$TODAY</lastmod>#" docs/sitemap.xml
+# The hero's "New" badge said "Next release" until now.
+sed -i '' -E "s#(<span class=\"new-card-kicker\">)Next release #\1New in $NEW #" docs/index.html
+# The website's copy of the changelog.
+python3 scripts/changelog-page.py
 
-git add VERSION CHANGELOG.md docs/index.html docs/llms.txt docs/llms-full.txt docs/sitemap.xml
+git add VERSION CHANGELOG.md docs/index.html docs/changelog.html docs/llms.txt docs/llms-full.txt docs/sitemap.xml
 git commit -m "Release $TAG"
 git tag -a "$TAG" -m "CSwapBar $NEW"
 

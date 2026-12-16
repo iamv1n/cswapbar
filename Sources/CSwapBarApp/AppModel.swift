@@ -66,7 +66,8 @@ final class AppModel {
     var thresholds: UsageThresholds { settings.usageThresholds }
     var refreshInterval: Duration { .seconds(settings.refreshIntervalSeconds) }
 
-    private let client: any CSwapClient
+    /// Also used by `AccountsController` to find an account's current slot.
+    let client: any CSwapClient
     /// The CSwap path override, read live by the client's locator.
     @ObservationIgnored let cswapPath: CSwapPathSetting
     /// CSwap's own menu-bar app, checked now and then (nil when unknown).
@@ -111,17 +112,25 @@ final class AppModel {
     private(set) var historyRevision = 0
     /// Runs `cswap auto` when Auto-switch is on (set up by the app).
     var autoSwitcher: AutoSwitchRunner?
+    /// Settings → Accounts.
+    let accountsController: AccountsController
 
-    init(client: (any CSwapClient)? = nil, store: SettingsStore = SettingsStore(), notifier: Notifier = Notifier()) {
+    init(client: (any CSwapClient)? = nil, accountManager: (any AccountManaging)? = nil,
+         store: SettingsStore = SettingsStore(), notifier: Notifier = Notifier()) {
         let settings = store.load()
         let pathSetting = CSwapPathSetting(settings.cswapPath)
-        let client = client ?? CSwapCLIClient(locator: CSwapBinaryLocator(configuredPathProvider: { pathSetting.value }))
+        let locator = CSwapBinaryLocator(configuredPathProvider: { pathSetting.value })
+        // Screenshots pass a sample client; their account changes must not reach the real CSwap.
+        let manager = accountManager ?? (client == nil ? CSwapAccountManager(locator: locator) : SampleAccountManager())
+        self.accountsController = AccountsController(manager: manager, locate: { locator.locate() })
+        let client = client ?? CSwapCLIClient(locator: locator)
         self.client = client
         self.cswapPath = pathSetting
         self.store = store
         self.notifier = notifier
         self.settings = settings
         self.switcher = SwitchCoordinator(client: client)
+        accountsController.model = self
         if settings.notifications.enabled {
             Task { await notifier.requestPermission() }
         }
@@ -202,6 +211,13 @@ final class AppModel {
             // Keep the last good snapshot on screen, labelled stale.
             lastRefreshError = Self.describe(error)
         }
+    }
+
+    /// A refresh that reflects a change just made: waits out one already
+    /// running (which may have started before the change), then runs its own.
+    func refreshAfterChange() async {
+        while isRefreshing { try? await Task.sleep(for: .milliseconds(100)) }
+        await refresh()
     }
 
     /// Looks for CSwap's own menu bar without running anything: its LaunchAgent

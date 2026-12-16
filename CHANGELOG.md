@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Accounts page in Settings** for managing CSwap's accounts without Terminal. Every change runs `cswap` on this Mac and is checked against CSwap's list afterwards; logins stay in CSwap's local store and CSwapBar never keeps them.
+  - **Sign in to another account** while the current one stays active (`cswap login`, CSwap 1.6 or newer). CSwapBar shows the sign-in link to open in the browser window of your choice (a private window for a different account) and takes the code the page shows. Optional email pre-fill, SSO, and a short name.
+  - **Sign in again** to an account that needs a new login, straight from its row.
+  - **Add the account Claude Code is using** when CSwap doesn't keep it yet.
+  - **Add from a token**: a setup-token or Console API key, handed to CSwap on standard input, never on the command line.
+  - **Rename** (aliases), **leave out of / include in auto-switch**, and **remove** (with a confirmation that explains what's deleted).
+  - Names and emails follow Privacy Mode, including the sign-in summary.
+- **Changelog on the website**, with a "New" badge in the hero that previews the latest features.
+- `scripts/dev.sh`: builds and runs a debug app, and rebuilds and relaunches it on every save; `--site` also serves the website on 127.0.0.1.
+
+### Changed
+
+- The process runner can write to a command's standard input.
+
 ## [0.2.0] - 2026-11-25
 
 ### Added

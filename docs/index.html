@@ -358,7 +358,7 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="styles.css?v=23">
 </head>
 <body>
   <div class="progress" aria-hidden="true"></div>
@@ -375,6 +375,7 @@
       <a href="#history">History</a>
       <a href="#privacy">Privacy</a>
       <a href="#install">Install</a>
+      <a href="changelog.html">Changelog</a>
     </nav>
     <a class="btn btn-ghost btn-sm" href="https://github.com/iamv1n/cswapbar" rel="noopener">
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -387,7 +388,33 @@
     <section class="hero">
       <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="hero-copy">
-        <p class="mac-pill"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9H4V5zm2 0v7h12V5H6zM1 16h22v1a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-1z"/></svg>CSwapBar for Mac · macOS 14 or later</p>
+        <div class="hero-pills">
+          <p class="mac-pill"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9H4V5zm2 0v7h12V5H6zM1 16h22v1a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-1z"/></svg>CSwapBar for Mac · macOS 14 or later</p>
+          <div class="new-badge">
+            <a class="new-pill" href="changelog.html#accounts-page-in-settings" aria-describedby="new-card-text">
+              <span class="new-dot" aria-hidden="true"></span><b>New</b><span>Manage accounts in Settings</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.2 3.3a1 1 0 0 1 1.4 0l4 4a1 1 0 0 1 0 1.4l-4 4a1 1 0 1 1-1.4-1.4L9.5 8 6.2 4.7a1 1 0 0 1 0-1.4z"/></svg>
+            </a>
+            <div class="new-card">
+              <a class="new-card-inner" href="changelog.html#accounts-page-in-settings" tabindex="-1">
+                <img src="images/hc-accounts.png" width="800" height="640" loading="lazy" decoding="async"
+                     alt="CSwapBar Settings, Accounts page: four accounts with a menu each, and buttons to sign in to another account or add a token">
+                <div class="new-card-body" id="new-card-text">
+                  <span class="new-card-kicker">Next release · Settings → Accounts</span>
+                  <h3>Manage Claude accounts without Terminal</h3>
+                  <ul>
+                    <li>Sign in to another account while the current one stays active</li>
+                    <li>Sign in again when a login runs out</li>
+                    <li>Rename, leave out of auto-switch, or remove</li>
+                    <li>Add from a setup-token or API key</li>
+                    <li>Runs cswap on your Mac. Nothing stored online.</li>
+                  </ul>
+                  <span class="new-card-link">Read the changelog →</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
         <h1 class="split-words">Your Claude Code quota.<br><span class="accent-text">Always one glance away.</span></h1>
         <p class="lead">Every Claude Code account, live in your menu bar or right at the notch. Switch in one click. Get warned before the limit. Vanish it all when you share your screen.</p>
         <div class="cta">
@@ -397,7 +424,7 @@
           </a>
           <a class="btn btn-ghost btn-lg" href="#features">See what it does</a>
         </div>
-        <p class="fine">Free · macOS 14 or later · Apple Silicon · Needs <a href="https://github.com/realiti4/claude-swap" rel="noopener">CSwap</a> 1.1+</p>
+        <p class="fine">Free · macOS 14 or later · Apple Silicon · Needs <a href="https://github.com/realiti4/claude-swap" rel="noopener">CSwap</a> 1.1+ (1.6+ to sign in from Settings)</p>
       </div>
 
       <div class="device-wrap reveal zoom">
@@ -810,7 +837,7 @@
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
       <a href="https://github.com/iamv1n/cswapbar/blob/main/docs/INSTALL.md" rel="noopener">Install guide</a>
-      <a href="https://github.com/iamv1n/cswapbar/blob/main/CHANGELOG.md" rel="noopener">Changelog</a>
+      <a href="changelog.html">Changelog</a>
       <a href="https://github.com/iamv1n/cswapbar/blob/main/ROADMAP.md" rel="noopener">Roadmap</a>
       <a href="https://github.com/iamv1n/cswapbar/blob/main/SECURITY.md" rel="noopener">Security</a>
       <a href="https://github.com/iamv1n/cswapbar" rel="noopener">GitHub</a>

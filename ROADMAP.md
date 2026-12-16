@@ -33,6 +33,13 @@ Where CSwapBar is headed. Plans change. Open an [issue](https://github.com/iamv1
 - [x] **Explained account recommendations** ("Work: most 5-hour headroom"), consistent with `cswap switch --strategy best`
 - [x] Optional **auto-switch** that runs `cswap auto --json` and follows its events, refreshing as soon as CSwap switches
 
+## 🧩 Next: Account management
+
+- [x] **Settings → Accounts**: sign in to another account (`cswap login`, CSwap 1.6+), sign in again, add the current login or a token, rename, leave out of auto-switch, remove
+- [ ] Per-account **priority** and **switch-away threshold** (`cswap priority`, `cswap threshold`)
+- [ ] **Reorder** accounts by dragging (`cswap move`)
+- [ ] **Open a terminal as an account** (`cswap run <n>`) and **folder → account mappings** (`cswap map`)
+
 ## 🎯 1.0: Polished release
 
 - [ ] **Notarized** builds and an official **Homebrew cask**. This needs an Apple Developer Program membership; sponsorship welcome.

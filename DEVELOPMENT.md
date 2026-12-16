@@ -33,6 +33,8 @@ Any editor works. In VS Code, Cursor, or Antigravity, install the official **Swi
 
 ```bash
 swift run CSwapBar                           # run from source (menu-bar app)
+./scripts/dev.sh                             # debug app that rebuilds + relaunches on every save
+./scripts/dev.sh --site                      # … and serves docs/ on http://127.0.0.1:8765
 swift build                                  # debug build
 ./scripts/test.sh                            # unit tests
 ./scripts/test.sh --filter Privacy           # one suite
@@ -167,6 +169,8 @@ The DMG contains the app, an Applications shortcut, and an "If CSwapBar won't op
 ## Website
 
 The project site is a static page in [`docs/`](docs/) (`index.html`, `styles.css`, `app.js`). It has no build step and reuses `docs/images` and `docs/brand`.
+
+`docs/changelog.html` is generated from `CHANGELOG.md`: run `python3 scripts/changelog-page.py` after editing the changelog (`release.sh` does it too). Each version and each **bold-led** entry gets an anchor, such as `changelog.html#accounts-page-in-settings`. The hero's "New" badge links to one; point it at the newest feature and update its card (screenshot, title, bullets) when something new ships. Its label reads "Next release" until `release.sh` changes it to "New in x.y.z".
 
 ```bash
 python3 -m http.server 8000 -d docs   # preview at http://localhost:8000

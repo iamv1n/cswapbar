@@ -41,7 +41,7 @@ struct SampleCSwapClient: CSwapClient {
     let count: Int
 
     func detect() async throws -> CSwapInstallation {
-        CSwapInstallation(executable: URL(fileURLWithPath: "/usr/local/bin/cswap"), version: CSwapVersion(major: 1, minor: 1, patch: 0))
+        CSwapInstallation(executable: URL(fileURLWithPath: "/usr/local/bin/cswap"), version: CSwapVersion(major: 1, minor: 7, patch: 0))
     }
 
     func listAccounts() async throws -> AccountSnapshot {

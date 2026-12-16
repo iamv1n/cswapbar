@@ -47,4 +47,14 @@
       <image:title>CSwapBar for Mac</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://iamv1n.github.io/cswapbar/changelog.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://iamv1n.github.io/cswapbar/images/hc-accounts.png</image:loc>
+      <image:title>CSwapBar Settings, Accounts page</image:title>
+    </image:image>
+  </url>
 </urlset>
